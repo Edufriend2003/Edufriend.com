@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edufriend | College Projects & Cyber Cafe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Edufriend</h1>
+    <p>College Projects & Online Cyber Cafe Services</p>
+    <p>কলেজ প্রোজেক্ট ও অনলাইন সাইবার ক্যাফে পরিষেবা</p>
+  </header>
+
+  <nav>
+    <a href="#" onclick="showSection('home')">Home</a>
+    <a href="#" onclick="showSection('about')">About</a>
+    <a href="#" onclick="showSection('services')">Services</a>
+    <a href="#" onclick="showSection('project')">Request Project</a>
+    <a href="#" onclick="showSection('contact')">Contact</a>
+  </nav>
+
+  <section id="home" class="active">
+    <div class="card">
+      <h2>Welcome to Edufriend</h2>
+      <p>We provide <b>college project reports</b> and <b>online cyber cafe services</b> through WhatsApp at affordable prices for students.</p>
+      <p>আমরা ছাত্রদের জন্য কম দামে <b>কলেজ প্রোজেক্ট রিপোর্ট</b> এবং <b>অনলাইন সাইবার ক্যাফে পরিষেবা</b> প্রদান করি।</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="card">
+      <h2>About Us</h2>
+      <p>Edufriend helps students easily get project reports, online form fill-ups, printing, scanning, and other digital services from home.</p>
+      <p>Edufriend ছাত্রদের ঘরে বসে প্রোজেক্ট রিপোর্ট, অনলাইন ফর্ম ফিল-আপ, প্রিন্টিং, স্ক্যানিং এবং অন্যান্য ডিজিটাল পরিষেবা পেতে সাহায্য করে।</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="card">
+      <h2>Our Services</h2>
+      <ul>
+        <li>College Project Reports (PDF / Word)</li>
+        <li>Online Form Fill-up</li>
+        <li>Print & Scan Services</li>
+        <li>Online Cyber Cafe Assistance</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="project">
+    <div class="card">
+      <h2>Request a Project</h2>
+      <form id="projectForm" onsubmit="sendWhatsApp(event)">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required />
+
+        <label for="subject">Project Subject</label>
+        <input type="text" id="subject" placeholder="Enter your project subject" required />
+
+        <label for="details">Project Details</label>
+        <textarea id="details" placeholder="Describe your project requirements" required></textarea>
+
+        <label for="contact">WhatsApp Number</label>
+        <input type="tel" id="contact" placeholder="Enter your WhatsApp number" required />
+
+        <button type="submit">Send Request via WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="card">
+      <h2>Contact Us</h2>
+      <p>📱 WhatsApp: <b>+91 9883704824</b></p>
+      <p>📧 Email: <b>edufriend@example.com</b></p>
+      <p>We are available 9AM–8PM for student support.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Edufriend | All Rights Reserved</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f8;
+}
+
+header {
+  background: #1e293b;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+nav {
+  background: #334155;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  padding: 12px 18px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: #475569;
+}
+
+section {
+  padding: 30px;
+  display: none;
+}
+
+section.active {
+  display: block;
+}
+
+h2 {
+  color: #1e293b;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+input, textarea, button {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+footer {
+  background: #1e293b;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+function showSection(sectionId) {
+  document.querySelectorAll("section").forEach((section) => {
+    section.classList.remove("active");
+  });
+  document.getElementById(sectionId).classList.add("active");
+}
+
+function sendWhatsApp(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const subject = document.getElementById("subject").value;
+  const details = document.getElementById("details").value;
+  const contact = document.getElementById("contact").value;
+
+  const phoneNumber = "919883704824"; // ✅ Your WhatsApp number
+  const message = `Hello, I'm ${name}.%0AProject Subject: ${subject}%0ADetails: ${details}%0AWhatsApp: ${contact}`;
+
+  const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+  window.open(whatsappURL, "_blank");
+}
